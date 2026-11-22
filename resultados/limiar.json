@@ -1,0 +1,78 @@
+{
+  "conf": 0.15,
+  "criterio": "max macro-F1 do veredito na valida\u00e7\u00e3o",
+  "varredura": [
+    {
+      "conf": 0.1,
+      "macro_f1_veredito": 0.6316615433283131,
+      "acuracia_veredito": 0.8191489361702128,
+      "rev_nao_conforme": 0.7563025210084033,
+      "prec_nao_conforme": 0.9473684210526315,
+      "pessoas_nao_detectadas": 18
+    },
+    {
+      "conf": 0.15,
+      "macro_f1_veredito": 0.6356410256410256,
+      "acuracia_veredito": 0.8014184397163121,
+      "rev_nao_conforme": 0.7226890756302521,
+      "prec_nao_conforme": 0.9662921348314607,
+      "pessoas_nao_detectadas": 20
+    },
+    {
+      "conf": 0.2,
+      "macro_f1_veredito": 0.6296165907149889,
+      "acuracia_veredito": 0.7943262411347518,
+      "rev_nao_conforme": 0.7142857142857143,
+      "prec_nao_conforme": 0.9659090909090909,
+      "pessoas_nao_detectadas": 20
+    },
+    {
+      "conf": 0.25,
+      "macro_f1_veredito": 0.6073397322601989,
+      "acuracia_veredito": 0.7836879432624113,
+      "rev_nao_conforme": 0.6974789915966386,
+      "prec_nao_conforme": 0.9651162790697675,
+      "pessoas_nao_detectadas": 21
+    },
+    {
+      "conf": 0.3,
+      "macro_f1_veredito": 0.6210805243149536,
+      "acuracia_veredito": 0.7836879432624113,
+      "rev_nao_conforme": 0.6890756302521008,
+      "prec_nao_conforme": 0.9761904761904762,
+      "pessoas_nao_detectadas": 21
+    },
+    {
+      "conf": 0.35,
+      "macro_f1_veredito": 0.629104194612829,
+      "acuracia_veredito": 0.776595744680851,
+      "rev_nao_conforme": 0.680672268907563,
+      "prec_nao_conforme": 0.9878048780487805,
+      "pessoas_nao_detectadas": 22
+    },
+    {
+      "conf": 0.4,
+      "macro_f1_veredito": 0.6243955480330307,
+      "acuracia_veredito": 0.7695035460992907,
+      "rev_nao_conforme": 0.680672268907563,
+      "prec_nao_conforme": 0.9878048780487805,
+      "pessoas_nao_detectadas": 22
+    },
+    {
+      "conf": 0.5,
+      "macro_f1_veredito": 0.6106573128569744,
+      "acuracia_veredito": 0.7446808510638298,
+      "rev_nao_conforme": 0.6470588235294118,
+      "prec_nao_conforme": 0.9871794871794872,
+      "pessoas_nao_detectadas": 27
+    },
+    {
+      "conf": 0.6,
+      "macro_f1_veredito": 0.5850409644413684,
+      "acuracia_veredito": 0.7021276595744681,
+      "rev_nao_conforme": 0.6134453781512605,
+      "prec_nao_conforme": 0.9864864864864865,
+      "pessoas_nao_detectadas": 30
+    }
+  ]
+}

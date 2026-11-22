@@ -1,0 +1,65 @@
+{
+  "train": {
+    "status": {
+      "capacete": {
+        "OK": 1065,
+        "AUSENTE": 517,
+        "INDETERMINADO": 98
+      },
+      "colete": {
+        "OK": 1258,
+        "AUSENTE": 374,
+        "INDETERMINADO": 48
+      }
+    },
+    "veredito": {
+      "CONFORME": 894,
+      "NÃO CONFORME": 693,
+      "INDETERMINADO": 93
+    },
+    "epi_presente_total": 2361,
+    "epi_sem_pessoa": 37
+  },
+  "val": {
+    "status": {
+      "capacete": {
+        "OK": 176,
+        "AUSENTE": 96,
+        "INDETERMINADO": 10
+      },
+      "colete": {
+        "OK": 213,
+        "AUSENTE": 60,
+        "INDETERMINADO": 9
+      }
+    },
+    "veredito": {
+      "CONFORME": 152,
+      "NÃO CONFORME": 119,
+      "INDETERMINADO": 11
+    },
+    "epi_presente_total": 397,
+    "epi_sem_pessoa": 8
+  },
+  "test": {
+    "status": {
+      "capacete": {
+        "AUSENTE": 174,
+        "OK": 279,
+        "INDETERMINADO": 28
+      },
+      "colete": {
+        "AUSENTE": 128,
+        "OK": 337,
+        "INDETERMINADO": 16
+      }
+    },
+    "veredito": {
+      "NÃO CONFORME": 220,
+      "CONFORME": 228,
+      "INDETERMINADO": 33
+    },
+    "epi_presente_total": 634,
+    "epi_sem_pessoa": 17
+  }
+}

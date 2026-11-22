@@ -1,0 +1,12 @@
+{
+  "acertos": [
+    "C:\\DEV\\fiscal-epi\\dados_externos\\images\\test\\ext_145.jpg",
+    "C:\\DEV\\fiscal-epi\\dados_externos\\images\\test\\ext_091.jpg",
+    "C:\\DEV\\fiscal-epi\\dados_externos\\images\\test\\ext_041.jpg"
+  ],
+  "erros": [
+    "C:\\DEV\\fiscal-epi\\dados_externos\\images\\test\\ext_043.jpg",
+    "C:\\DEV\\fiscal-epi\\dados_externos\\images\\test\\ext_191.jpg",
+    "C:\\DEV\\fiscal-epi\\dados_externos\\images\\test\\ext_139.jpg"
+  ]
+}

@@ -1,0 +1,9 @@
+matplotlib==3.11.2
+numpy==2.5.4
+opencv-python==5.1.0.95
+python-pptx==1.0.2
+reportlab==5.1.0
+torch==2.6.0
+torchvision==0.21.0
+ultralytics==8.4.216
+pandas==3.1.1

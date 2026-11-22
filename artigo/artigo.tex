@@ -1,0 +1,146 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\newcommand{\pendente}[1]{\noindent\colorbox{yellow!40}{\parbox{\linewidth}{\textbf{PENDENTE (opção B):} #1}}\par}
+
+\sloppy
+
+\title{Fiscal de EPI no Canteiro de Obras: Detecção de Capacete e Colete com YOLOv8n e Associação EPI--Pessoa}
+\author{\textbf{Pedro Augusto Ramos de Sousa, Nicolas Prado, Victor Henrique, Julio Cesar Sontag, Juan Gabriel Benitez Bogo}}
+
+\address{Curso de Engenharia de Software --- Universidade Tecnológica Federal do Paraná (UTFPR)\\
+Campus Dois Vizinhos --- Dois Vizinhos, PR --- Brasil}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We fine-tune a YOLOv8n detector on a 5-class subset of the public Construction-PPE dataset and add a geometric rule that assigns helmets and vests to people, producing a per-worker compliance verdict. On 200 held-out images the detector reaches 0,833 mAP50 and the end-to-end verdict is correct for 77,1\% of the workers, dropping sharply for small, distant people. On 39 open-license photos from other sources, it falls to 41,3\%.
+\end{abstract}
+
+\begin{resumo}
+Ajustamos o detector YOLOv8n, pré-treinado no COCO, a um recorte de 5 classes do dataset público Construction-PPE e o combinamos com uma regra geométrica que associa capacete e colete a cada pessoa, gerando um veredito CONFORME / NÃO CONFORME / INDETERMINADO por trabalhador. Em 200 imagens públicas de teste, o detector atinge mAP50 de 0,833 e o veredito por pessoa, medido de ponta a ponta, está correto para 77,1\% dos trabalhadores, com queda acentuada em pessoas pequenas e distantes. Em 39 fotos externas de licença aberta (opção B), o acerto cai para 41,3\%.
+\end{resumo}
+
+\section{Introdução}
+A Norma Regulamentadora NR-6 obriga o empregador a fornecer o EPI e a exigir o seu uso, e capacete e colete estão entre os itens mais básicos de um canteiro de obras. Como a fiscalização é visual e por amostragem, a falta de EPI costuma ser percebida só depois do acidente. Uma câmera que audita as imagens do canteiro pode apoiar o técnico de segurança [Nath et al. 2020].
+
+O problema vai além de detectar objetos. Um capacete no chão não protege ninguém, e uma pessoa só pode ser declarada não conforme quando a parte do corpo correspondente está visível. Por isso, dividimos o sistema em duas etapas: (i) um detector de objetos que encontra pessoas, capacetes, coletes e também cabeças e troncos \textit{sem} EPI; (ii) uma regra geométrica que atribui cada item a uma pessoa e emite o veredito. Nossa pergunta, na opção B da especificação, é se o que o modelo aprende em um dataset público vale para fotos de outras fontes, de câmeras e lugares diferentes.
+
+\section{Dados}
+\subsection{Dataset público}
+Usamos o \textit{Ultralytics Construction-PPE} [Ultralytics 2026], com licença CC BY 4.0: 1.000 imagens de obras e 14.863 caixas em 12 classes. Segundo o README, ele mistura fotos coletadas por pessoas e imagens geradas. Escolhemos este dataset no lugar dos sugeridos (SHWD, Hard Hat Workers, Pictor-v3) porque ele anota explicitamente a \textit{ausência} de EPI (\texttt{no\_helmet}, \texttt{no\_vest}), o que permite montar o gabarito da conformidade por pessoa.
+
+\textbf{Recorte.} Mantivemos 5 das 12 classes: \texttt{person, helmet, no\_helmet, vest, no\_vest}. Luvas, botas e óculos foram descartados porque são pequenos demais para a resolução usada e raros nas cenas. O split \textit{train} original (800 imagens) foi dividido com semente fixa em treino (680) e validação (120). O split \textit{val} original (200 imagens) foi usado só como \textbf{teste}: nenhuma decisão de treino ou de limiar o consultou. No treino, as classes de ausência têm de 2,1 a 3,4 vezes menos exemplos que as de presença (535 \texttt{no\_helmet} contra 1098 \texttt{helmet}; 376 \texttt{no\_vest} contra 1263 \texttt{vest}).
+
+Os nomes dos arquivos indicam dois grupos de imagens com estilos diferentes. As 141 imagens de teste \texttt{ultralytics-ppe-*} são, em geral, planos próximos, com poucas pessoas grandes. As 59 imagens \texttt{source-*} são, em geral, planos abertos (câmeras de segurança, vistas aéreas, galpões) com muitas pessoas pequenas.
+
+\subsection{Imagens externas (opção B)}
+Escolhemos a \textbf{opção B}: o modelo é treinado só com o dataset público e testado em um conjunto que ele nunca viu. No lugar de fotos da equipe, usamos \textbf{imagens externas de licença aberta} (CC0, domínio público, CC BY e CC BY-SA) do buscador Openverse, quase todas do Flickr, escolhidas à mão entre as que mostram pessoas em obra, com e sem EPI (script \texttt{coletar\_openverse.py}; créditos em \texttt{creditos.csv}). \textbf{Não são imagens próprias}: são fotos de terceiros, de câmeras e lugares diferentes dos do treino. Os rostos foram borrados. \textbf{A anotação foi assistida por IA}, de forma independente do modelo avaliado: um modelo de pose maior (YOLO11x-pose, pré-treinado no COCO) localizou as pessoas e os pontos do corpo, dos quais derivamos as caixas de cabeça e de tronco; a presença de capacete e de colete em cada pessoa foi classificada visualmente pelo assistente Claude, em duas passagens (classificação e revisão; script \texttt{anotacao\_assistida.py}). Cabeça ou tronco não visível ficou sem rótulo de EPI (INDETERMINADO), e camisas fluorescentes de alta visibilidade contaram como colete. Imagens: https://github.com/ramosnvy/fiscal-epi/tree/main/dados\_externos (créditos em creditos.csv).
+
+O conjunto de imagens externas tem 39 imagens e 150 pessoas anotadas (399 caixas no total).
+
+\section{Método}
+\subsection{Detector}
+Partimos do YOLOv8n [Jocher et al. 2023], pré-treinado no COCO [Lin et al. 2014], e o ajustamos por 60 épocas (640 px, lote de 16, aumentos padrão do Ultralytics, semente 42), em cerca de 6 minutos numa RTX 3060. Os pesos guardados são os de melhor desempenho na validação: mAP50 de 0,826 e mAP50-95 de 0,635 (época 60). A perda de validação ainda cai na última época, sem sinal de sobreajuste.
+
+\subsection{Associação EPI--pessoa e veredito}
+As caixas de cabeça (\texttt{helmet}/\texttt{no\_helmet}) e de tronco (\texttt{vest}/\texttt{no\_vest}) são atribuídas às pessoas por uma regra geométrica simples, aplicada da mesma forma ao gabarito e às predições:
+
+\begin{itemize}
+  \item um item de cabeça pertence à pessoa \textit{P} se pelo menos 60\% da sua área está dentro de \textit{P} e se o seu centro está nos 35\% superiores da altura de \textit{P}. Para o tronco, o centro deve estar entre 15\% e 75\% da altura;
+  \item cada item vai para no máximo uma pessoa: os itens são percorridos em ordem decrescente de confiança, e cada um escolhe a pessoa em que o seu centro fica mais perto da posição esperada (cabeça a 10\% e tronco a 40\% da altura);
+  \item para cada EPI, o status é OK (item presente), AUSENTE (caixa \texttt{no\_*}) ou INDETERMINADO (sem evidência). Havendo evidência dos dois tipos, vale a de maior confiança;
+  \item o veredito é NÃO CONFORME se algum EPI está AUSENTE, CONFORME se todos estão OK e INDETERMINADO nos outros casos ou se a pessoa tem menos de 40 px de altura. EPI fora de qualquer pessoa, como um capacete no chão, é ignorado.
+\end{itemize}
+\subsection{Limiar de confiança e avaliação}
+O limiar de confiança das detecções foi escolhido na \textbf{validação}, varrendo valores de 0,10 a 0,60 e maximizando o macro-F1 do veredito por pessoa. O valor escolhido foi 0,15: limiares mais baixos aumentam a revocação de NÃO CONFORME, e a precisão fica acima de 94\% em toda a faixa. Para medir o detector, usamos precisão, revocação, mAP50 e mAP50-95 por classe [Padilla et al. 2020]. Para medir o sistema, casamos as pessoas preditas com as do gabarito (IoU $\geq$ 0,5) e comparamos o status de cada EPI e o veredito. Uma pessoa do gabarito que não foi detectada conta como erro: a acurácia relatada é, portanto, \textit{de ponta a ponta}. Como a classe que interessa à fiscalização é NÃO CONFORME, relatamos também a sua precisão e revocação.
+
+\section{Resultados e discussão}
+\subsection{Detector no teste público}
+O detector atinge mAP50 de 83,3\% e mAP50-95 de 61,4\% (Tabela 1). \texttt{person} (94,8\%) e \texttt{vest} (94,1\%) são as classes mais fáceis. As classes de ausência são as mais difíceis: \texttt{no\_helmet} tem revocação de só 61,4\% e \texttt{no\_vest}, de 68,0\%. Duas razões explicam isso. Essas classes têm menos exemplos (Seção 2.1), e a ausência de EPI tem aparência muito variada (cabelo, boné, camisa de qualquer cor), enquanto o EPI tem cor e forma padronizadas.
+
+\begin{table}[ht]\centering
+\caption{Detecção no teste público (200 imagens), limiar de NMS de 0,6, e mAP50 nas imagens externas.}
+\small
+\begin{tabular}{lcccccc}
+\hline
+Classe & Instâncias & P & R & mAP50 & mAP50-95 & mAP50 externas \\ \hline
+person & 481 & 94,0\% & 90,8\% & 94,8\% & 76,4\% & 70,1\% \\
+helmet & 294 & 92,8\% & 82,7\% & 86,1\% & 66,8\% & 12,5\% \\
+no\_helmet & 179 & 85,3\% & 61,4\% & 67,0\% & 40,5\% & 10,2\% \\
+vest & 340 & 94,3\% & 91,5\% & 94,1\% & 74,6\% & 29,8\% \\
+no\_vest & 130 & 90,8\% & 68,0\% & 74,5\% & 48,7\% & 21,4\% \\
+\textbf{todas} & 1424 & 91,4\% & 78,9\% & 83,3\% & 61,4\% & 28,8\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Do detector à decisão}
+A Tabela 2 mostra que a regra transforma um detector com mAP50 de 83\% em um veredito correto para 83,7\% das pessoas detectadas, ou 77,1\% quando as pessoas perdidas pelo detector também contam como erro. Quando o sistema acusa NÃO CONFORME, ele quase sempre acerta (precisão de 92,4\%). Já a revocação é de 72,3\%. Das 220 pessoas não conformes, 18 não foram detectadas, 22 ficaram INDETERMINADAS e 21 foram declaradas CONFORMES. Esse último erro é o mais grave para a fiscalização, porque esconde exatamente o caso que deveria ser apontado. Na decisão por imagem, que fica NÃO CONFORME se ao menos uma pessoa está irregular, o sistema acerta 93\% das imagens.
+
+\begin{table}[ht]\centering
+\caption{Avaliação da conformidade por pessoa (limiar 0,15).}
+\small
+\begin{tabular}{lc}
+\hline
+Métrica (teste público) & Valor \\ \hline
+Pessoas no gabarito / não detectadas & 481 / 38 \\
+Acurácia do status: capacete / colete (detectadas) & 82,6\% / 90,5\% \\
+Acurácia do veredito (detectadas) & 83,7\% \\
+Acurácia do veredito (de ponta a ponta) & 77,1\% \\
+NÃO CONFORME: precisão / revocação & 92,4\% / 72,3\% \\
+Decisão por imagem correta & 93,0\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Pessoas parcialmente visíveis e pequenas.} Considerando as pessoas com veredito definido no gabarito, o acerto é de 89,8\% para pessoas com pelo menos 10\% da altura da imagem (n = 371) e cai para 32,5\% nas menores (n = 77). Nas pessoas pequenas, a maioria dos erros é INDETERMINADO ou pessoa não detectada: a cabeça ocupa poucos pixels depois da redução para 640 px. As pessoas cortadas pela borda do quadro têm acerto de 96,0\% (n = 75). Ser cortada não as prejudica porque, pela regra, uma cabeça fora do quadro deixa o capacete INDETERMINADO, nunca AUSENTE. O mesmo padrão aparece na origem das imagens: 95,3\% de acerto nos planos próximos (\texttt{ultralytics-ppe-*}, n = 213) e 66,0\% nos planos abertos (\texttt{source-*}, n = 235).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.90\textwidth]{figuras/fig_exemplos_publico.png}
+\caption{Exemplos do teste público: dois acertos e dois erros. Verde: CONFORME; vermelho: NÃO CONFORME; amarelo: INDETERMINADO. Nos erros, o rótulo mostra a predição e o gabarito.}
+\end{figure}
+
+Na Figura 1, os erros mostram a principal falha: em pessoas distantes, cabeça descoberta ou boné vira capacete e camisa escura vira colete, e quem está sem EPI é declarado CONFORME.
+
+\subsection{Transferência para as imagens externas (opção B)}
+Nas imagens externas, o mAP50 é de 28,8\%, contra 83,3\% no teste público. O veredito por pessoa, de ponta a ponta, acerta 41,3\%, contra 77,1\%, e a revocação de NÃO CONFORME é de 31,1\%, contra 72,3\%.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.82\textwidth]{figuras/fig_exemplos_externas.png}
+\caption{Acertos e erros nas imagens externas (rostos borrados). Imagens de licença aberta (Openverse); créditos em creditos.csv.}
+\end{figure}
+
+O bom desempenho no dataset público não se repetiu fora dele. O primeiro gargalo é encontrar a pessoa: 30\% delas (45 de 150) passaram despercebidas, contra 8\% no teste público. São sobretudo pessoas de costas, curvadas, em telhados ou em grupos densos (ext\_184). Quando a pessoa é encontrada, o colete continua bem reconhecido (84\% de acerto, contra 91\%), mas o capacete cai para 58\% (83\% no público): bonés, chapéus e capacetes de escalada enganam o modelo nos dois sentidos. O erro mais grave do teste público também reaparece, já que os telhadistas sem colete de ext\_191 saem como CONFORMES. Uma parte da queda é da própria anotação, cujas caixas de cabeça e tronco são aproximadas, o que pesa mais no mAP do que no veredito.
+
+\subsection{Limitações e ética}
+\textbf{Limitações.} Uma única divisão e semente, sem intervalo de confiança; dataset público pequeno, sem imagens brasileiras; regra geométrica falha com pessoas sobrepostas ou abaixadas; só capacete e colete; e uma imagem isolada não distingue quem tirou o capacete por um instante.
+
+\textbf{Ética.} Um fiscal automático de EPI é um sistema de \textbf{vigilância de trabalhadores}. Imagem é dado pessoal pela LGPD [Brasil 2018], e o mesmo sistema que protege pode servir para punir. Defendemos o uso como apoio à segurança: relatórios agregados por área e turno, sem identificar pessoas, e revisão humana de todo NÃO CONFORME e INDETERMINADO.
+
+\section{Conclusão}
+Construímos um fiscal de EPI com um detector leve e uma regra geométrica explícita e auditável. No teste público, o sistema acerta o veredito de 77,1\% das pessoas, de ponta a ponta, com precisão alta (92,4\%) e revocação moderada (72,3\%) para NÃO CONFORME; nas imagens externas, o acerto cai para 41,3\%. Aprendemos que um mAP alto não garante uma boa decisão, que o tamanho e a pose da pessoa pesam mais do que qualquer hiperparâmetro e que o desempenho medido em um dataset não vale fora dele. Como próximos passos: inferência em alta resolução, imagens locais no treino (opção A) e rastreamento em vídeo para confirmar a não conformidade em vários quadros.
+
+\textbf{Código e dados.} Código, notebook e imagens externas anotadas: https://github.com/ramosnvy/fiscal-epi.
+
+\textbf{Uso de IA generativa.} Usamos o Claude (Anthropic) para escrever o código, redigir a primeira versão do texto e dos slides e classificar capacete e colete na anotação das imagens externas. Os números vêm da execução dos scripts, e a equipe responde pelo texto final.
+
+\section{Referências}
+\section*{Referências}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item[] Brasil (2018). Lei nº 13.709, de 14 de agosto de 2018 --- Lei Geral de Proteção de Dados Pessoais (LGPD). Diário Oficial da União.
+\item[] Brasil, Ministério do Trabalho e Emprego (2022). Norma Regulamentadora nº 6 (NR-6) --- Equipamento de Proteção Individual.
+\item[] Jocher, G., Chaurasia, A. e Qiu, J. (2023). Ultralytics YOLOv8. https://github.com/ultralytics/ultralytics.
+\item[] Lin, T.-Y. et al. (2014). Microsoft COCO: Common Objects in Context. In \textit{European Conference on Computer Vision (ECCV)}, p. 740--755. Springer.
+\item[] Nath, N. D., Behzadan, A. H. e Paal, S. G. (2020). Deep learning for site safety: Real-time detection of personal protective equipment. \textit{Automation in Construction}, 112:103085.
+\item[] Padilla, R., Netto, S. L. e da Silva, E. A. B. (2020). A survey on performance metrics for object-detection algorithms. In \textit{International Conference on Systems, Signals and Image Processing (IWSSIP)}, p. 237--242. IEEE.
+\item[] Ultralytics (2026). Construction-PPE Dataset. CC BY 4.0. https://docs.ultralytics.com/datasets/detect/construction-ppe.
+\item[] Openverse (2026). Imagens de licença aberta; créditos em creditos.csv. https://openverse.org.
+\end{itemize}
+
+\end{document}

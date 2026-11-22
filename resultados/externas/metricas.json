@@ -1,0 +1,151 @@
+{
+  "tag": "externas",
+  "pesos": "C:\\DEV\\fiscal-epi\\runs\\yolov8n_epi5\\weights\\best.pt",
+  "deteccao": {
+    "map50": 0.28799037377163794,
+    "map": 0.11963045149671196,
+    "p": 0.4404975930261837,
+    "r": 0.3563635919065957,
+    "instancias": 399,
+    "por_classe": [
+      {
+        "classe": "person",
+        "instancias": 150,
+        "p": 0.7687299656487177,
+        "r": 0.6666666666666666,
+        "map50": 0.7009335874578362,
+        "map": 0.4253909473030051
+      },
+      {
+        "classe": "helmet",
+        "instancias": 70,
+        "p": 0.30367031059721566,
+        "r": 0.2714285714285714,
+        "map50": 0.12523796501391254,
+        "map": 0.023757410866793296
+      },
+      {
+        "classe": "no_helmet",
+        "instancias": 38,
+        "p": 0.23137034329369627,
+        "r": 0.18421052631578946,
+        "map50": 0.10186400445836274,
+        "map": 0.02557900919930311
+      },
+      {
+        "classe": "vest",
+        "instancias": 100,
+        "p": 0.43476542269595003,
+        "r": 0.44,
+        "map50": 0.29825113171340206,
+        "map": 0.07615095203171242
+      },
+      {
+        "classe": "no_vest",
+        "instancias": 41,
+        "p": 0.4639519228953387,
+        "r": 0.21951219512195122,
+        "map50": 0.2136651802146763,
+        "map": 0.04727393808274583
+      }
+    ]
+  },
+  "conformidade": {
+    "conf": 0.15,
+    "pessoas_gt": 150,
+    "pessoas_nao_detectadas": 45,
+    "pessoas_fp": 36,
+    "imagens": 39,
+    "capacete": {
+      "matriz": {
+        "OK->AUSENTE": 10,
+        "AUSENTE->OK": 4,
+        "OK->INDETERMINADO": 8,
+        "OK->OK": 41,
+        "AUSENTE->INDETERMINADO": 5,
+        "INDETERMINADO->INDETERMINADO": 13,
+        "INDETERMINADO->OK": 11,
+        "INDETERMINADO->AUSENTE": 6,
+        "AUSENTE->AUSENTE": 7
+      },
+      "macro_f1": 0.5121011838403143,
+      "f1_por_status": {
+        "OK": 0.7130434782608696,
+        "AUSENTE": 0.358974358974359,
+        "INDETERMINADO": 0.4642857142857143
+      },
+      "acuracia": 0.580952380952381
+    },
+    "colete": {
+      "matriz": {
+        "AUSENTE->OK": 4,
+        "OK->OK": 74,
+        "AUSENTE->INDETERMINADO": 3,
+        "AUSENTE->AUSENTE": 12,
+        "OK->INDETERMINADO": 5,
+        "OK->AUSENTE": 1,
+        "INDETERMINADO->OK": 4,
+        "INDETERMINADO->INDETERMINADO": 2
+      },
+      "macro_f1": 0.6378600823045267,
+      "f1_por_status": {
+        "OK": 0.9135802469135802,
+        "AUSENTE": 0.75,
+        "INDETERMINADO": 0.25
+      },
+      "acuracia": 0.8380952380952381
+    },
+    "veredito": {
+      "matriz": {
+        "NÃO CONFORME->NÃO CONFORME": 14,
+        "NÃO CONFORME->NÃO DETECTADA": 23,
+        "NÃO CONFORME->CONFORME": 3,
+        "CONFORME->NÃO DETECTADA": 11,
+        "CONFORME->INDETERMINADO": 10,
+        "NÃO CONFORME->INDETERMINADO": 5,
+        "CONFORME->NÃO CONFORME": 9,
+        "CONFORME->CONFORME": 34,
+        "INDETERMINADO->NÃO DETECTADA": 11,
+        "INDETERMINADO->INDETERMINADO": 14,
+        "INDETERMINADO->CONFORME": 10,
+        "INDETERMINADO->NÃO CONFORME": 6
+      },
+      "acuracia": 0.41333333333333333,
+      "acuracia_detectadas": 0.5904761904761905,
+      "macro_f1": 0.4636636636636637
+    },
+    "nao_conforme": {
+      "precisao": 0.4827586206896552,
+      "revocacao": 0.3111111111111111,
+      "tp": 14,
+      "fp": 15,
+      "fn": 31
+    },
+    "grupos": {
+      "grande (>=10% da altura)": {
+        "acerto": 48,
+        "indeterminado/perdida": 48,
+        "erro": 12
+      },
+      "inteira no quadro": {
+        "acerto": 43,
+        "indeterminado/perdida": 48,
+        "erro": 11
+      },
+      "origem: outra": {
+        "acerto": 48,
+        "indeterminado/perdida": 49,
+        "erro": 12
+      },
+      "pequena (<10% da altura)": {
+        "indeterminado/perdida": 1
+      },
+      "cortada pela borda": {
+        "acerto": 5,
+        "indeterminado/perdida": 1,
+        "erro": 1
+      }
+    },
+    "decisao_imagem_acuracia": 0.6410256410256411
+  }
+}

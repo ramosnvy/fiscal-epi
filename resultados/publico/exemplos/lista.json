@@ -1,0 +1,12 @@
+{
+  "acertos": [
+    "C:\\DEV\\fiscal-epi\\datasets\\epi5\\images\\test\\ultralytics-ppe-nov2026-299.jpg",
+    "C:\\DEV\\fiscal-epi\\datasets\\epi5\\images\\test\\ultralytics-ppe-nov2026-097.jpg",
+    "C:\\DEV\\fiscal-epi\\datasets\\epi5\\images\\test\\ultralytics-ppe-nov2026-497.jpg"
+  ],
+  "erros": [
+    "C:\\DEV\\fiscal-epi\\datasets\\epi5\\images\\test\\source-b58c93c47793ff3f0010e6cf29c7ca98.jpg",
+    "C:\\DEV\\fiscal-epi\\datasets\\epi5\\images\\test\\source-b08681d985288f3ddcc52556c4445bab.jpg",
+    "C:\\DEV\\fiscal-epi\\datasets\\epi5\\images\\test\\source-f90f8c78e44eb2d40158a732d46901c8.jpg"
+  ]
+}

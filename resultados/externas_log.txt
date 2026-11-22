@@ -1,0 +1,160 @@
+Ultralytics 8.4.216  Python-3.12.10 torch-2.6.0+cu124 CUDA:0 (NVIDIA GeForce RTX 3060, 12288MiB)
+Model summary (fused): 73 layers, 3,133,679 parameters, 0 gradients, 8.6 GFLOPs
+[34m[1mval: [0mFast image access  (ping: 0.0±0.0 ms, read: 2090.7±373.6 MB/s, size: 281.6 KB)
+[K[34m[1mval: [0mScanning C:\DEV\fiscal-epi\dados_externos\labels\test... 39 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 39/39 866.1it/s 0.0s
+[34m[1mval: [0mNew cache created: C:\DEV\fiscal-epi\dados_externos\labels\test.cache
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 1/3 24.0s/it 7.2s<47.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 66% ━━━━━━━━──── 2/3 1.9it/s 7.3s<0.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 3/3 2.5s/it 7.5s
+                   all         39        401      0.447       0.36       0.29       0.12
+Speed: 1.1ms preprocess, 6.9ms inference, 0.0ms loss, 0.9ms postprocess per image
+Results saved to [1mC:\DEV\fiscal-epi\resultados\externas\val[0m
+{
+  "tag": "externas",
+  "pesos": "C:\\DEV\\fiscal-epi\\runs\\yolov8n_epi5\\weights\\best.pt",
+  "deteccao": {
+    "map50": 0.2904715399534902,
+    "map": 0.11982543673056234,
+    "p": 0.4471081742631465,
+    "r": 0.3598723638364203,
+    "instancias": 401,
+    "por_classe": [
+      {
+        "classe": "person",
+        "instancias": 152,
+        "p": 0.7687299656487177,
+        "r": 0.6578947368421053,
+        "map50": 0.6926845129348416,
+        "map": 0.4210052177314572
+      },
+      {
+        "classe": "helmet",
+        "instancias": 70,
+        "p": 0.30367031059721566,
+        "r": 0.2714285714285714,
+        "map50": 0.12523796501391254,
+        "map": 0.023757410866793296
+      },
+      {
+        "classe": "no_helmet",
+        "instancias": 38,
+        "p": 0.26442324947851004,
+        "r": 0.21052631578947367,
+        "map50": 0.12251890989061859,
+        "map": 0.03093966494010305
+      },
+      {
+        "classe": "vest",
+        "instancias": 100,
+        "p": 0.43476542269595003,
+        "r": 0.44,
+        "map50": 0.29825113171340206,
+        "map": 0.07615095203171242
+      },
+      {
+        "classe": "no_vest",
+        "instancias": 41,
+        "p": 0.4639519228953387,
+        "r": 0.21951219512195122,
+        "map50": 0.2136651802146763,
+        "map": 0.04727393808274583
+      }
+    ]
+  },
+  "conformidade": {
+    "conf": 0.15,
+    "pessoas_gt": 152,
+    "pessoas_nao_detectadas": 47,
+    "pessoas_fp": 36,
+    "imagens": 39,
+    "capacete": {
+      "matriz": {
+        "OK->AUSENTE": 10,
+        "AUSENTE->OK": 4,
+        "OK->INDETERMINADO": 8,
+        "OK->OK": 40,
+        "AUSENTE->INDETERMINADO": 5,
+        "INDETERMINADO->INDETERMINADO": 13,
+        "INDETERMINADO->OK": 12,
+        "INDETERMINADO->AUSENTE": 6,
+        "AUSENTE->AUSENTE": 7
+      },
+      "macro_f1": 0.5056230319388214,
+      "f1_por_status": {
+        "OK": 0.7017543859649122,
+        "AUSENTE": 0.358974358974359,
+        "INDETERMINADO": 0.45614035087719296
+      },
+      "acuracia": 0.5714285714285714
+    },
+    "colete": {
+      "matriz": {
+        "AUSENTE->OK": 4,
+        "OK->OK": 74,
+        "AUSENTE->INDETERMINADO": 3,
+        "AUSENTE->AUSENTE": 12,
+        "OK->INDETERMINADO": 5,
+        "OK->AUSENTE": 1,
+        "INDETERMINADO->OK": 4,
+        "INDETERMINADO->INDETERMINADO": 2
+      },
+      "macro_f1": 0.6378600823045267,
+      "f1_por_status": {
+        "OK": 0.9135802469135802,
+        "AUSENTE": 0.75,
+        "INDETERMINADO": 0.25
+      },
+      "acuracia": 0.8380952380952381
+    },
+    "veredito": {
+      "matriz": {
+        "NÃO CONFORME->NÃO CONFORME": 14,
+        "NÃO CONFORME->NÃO DETECTADA": 23,
+        "NÃO CONFORME->CONFORME": 3,
+        "INDETERMINADO->NÃO DETECTADA": 13,
+        "CONFORME->NÃO DETECTADA": 11,
+        "CONFORME->INDETERMINADO": 10,
+        "NÃO CONFORME->INDETERMINADO": 5,
+        "CONFORME->NÃO CONFORME": 9,
+        "CONFORME->CONFORME": 33,
+        "INDETERMINADO->INDETERMINADO": 14,
+        "INDETERMINADO->CONFORME": 11,
+        "INDETERMINADO->NÃO CONFORME": 6
+      },
+      "acuracia": 0.40131578947368424,
+      "acuracia_detectadas": 0.580952380952381,
+      "macro_f1": 0.45398000740466493
+    },
+    "nao_conforme": {
+      "precisao": 0.4827586206896552,
+      "revocacao": 0.3111111111111111,
+      "tp": 14,
+      "fp": 15,
+      "fn": 31
+    },
+    "grupos": {
+      "grande (>=10% da altura)": {
+        "acerto": 47,
+        "indeterminado/perdida": 48,
+        "erro": 12
+      },
+      "inteira no quadro": {
+        "acerto": 42,
+        "indeterminado/perdida": 48,
+        "erro": 11
+      },
+      "origem: outra": {
+        "acerto": 47,
+        "indeterminado/perdida": 49,
+        "erro": 12
+      },
+      "pequena (<10% da altura)": {
+        "indeterminado/perdida": 1
+      },
+      "cortada pela borda": {
+        "acerto": 5,
+        "indeterminado/perdida": 1,
+        "erro": 1
+      }
+    },
+    "decisao_imagem_acuracia": 0.6410256410256411
+  }
+}

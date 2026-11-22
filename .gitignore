@@ -1,0 +1,11 @@
+.venv/
+datasets/
+**/weights/
+**/candidatas/
+__pycache__/
+.ipynb_checkpoints/
+*.log
+yolov8n.pt
+yolo11x-pose.pt
+yolo11n.pt
+**/creditos_candidatas.csv
