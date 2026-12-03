@@ -1,7 +1,7 @@
 # Fiscal de EPI no canteiro de obras — Tema 11
 
 Trabalho final de Visão Computacional (UTFPR Campus Dois Vizinhos, Engenharia de Software, 2026/2).
-Equipe: Pedro Augusto Ramos de Sousa, Nicolas Prado, Victor Henrique, Julio Cesar Sontag, Juan Gabriel Benitez Bogo, Luiz Eduardo.
+Equipe: Pedro Augusto Ramos de Sousa, Nicolas Prado, Victor Henrique, Julio Cesar Sontag, Juan Gabriel Benitez Bogo, Luis Eduardo.
 Detecção de pessoas, capacete e colete com **YOLOv8n** (transfer learning a partir do COCO) e uma
 **regra geométrica de associação EPI–pessoa**. A regra transforma as detecções em
 `CONFORME / NÃO CONFORME / INDETERMINADO` por pessoa e por imagem.

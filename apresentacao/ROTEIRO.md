@@ -19,8 +19,8 @@ serem trocados inteiros entre as pessoas. Para as perguntas técnicas, estudem o
 | 9 | Acertos e erros no teste público | Julio | 0:35 | 5:20 |
 | 10 | Transferência: o desempenho cai pela metade | Juan | 0:45 | 6:05 |
 | 11 | Onde o modelo erra fora do dataset | Juan | 0:35 | 6:40 |
-| 12 | Ética e limitações | Luiz Eduardo | 0:35 | 7:15 |
-| 13 | O que aprendemos + perguntas | Luiz Eduardo | 0:25 | 7:40 |
+| 12 | Ética e limitações | Luis Eduardo | 0:35 | 7:15 |
+| 13 | O que aprendemos + perguntas | Luis Eduardo | 0:25 | 7:40 |
 
 ## Falas por slide
 
@@ -96,12 +96,12 @@ do canteiro.
 - No telhado, trabalhadores sem colete saem como CONFORMES: o mesmo erro grave do teste público, só que mais
   frequente.
 
-**12. Ética e limitações (Luiz Eduardo).** *Ideia central: isso é vigilância, e o desenho precisa assumir isso.*
+**12. Ética e limitações (Luis Eduardo).** *Ideia central: isso é vigilância, e o desenho precisa assumir isso.*
 - O uso proposto é de apoio à segurança, com relatórios agregados por área e turno e sem punição individual.
 - Pela LGPD, imagem de trabalhador é dado pessoal: precisa de consentimento, rostos borrados e retenção mínima.
 - Limitações: só dois EPIs, regra simples, um dataset e uma semente.
 
-**13. O que aprendemos (Luiz Eduardo).** Retomar as quatro lições do slide em uma frase cada e abrir para
+**13. O que aprendemos (Luis Eduardo).** Retomar as quatro lições do slide em uma frase cada e abrir para
 perguntas. Todos ajudam a responder.
 
 ## Perguntas prováveis
