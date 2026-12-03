@@ -3,7 +3,8 @@
 São 13 slides: a capa e mais 2 slides para cada um dos 6 integrantes. O tempo previsto é de 7 min 40 s, o que
 deixa uma folga de cerca de 20 s. As mesmas falas estão nas anotações de cada slide do `apresentacao.pptx`.
 A coluna "Quem" é provisória: a equipe ainda vai dividir as partes. Os pares de slides foram pensados para
-serem trocados inteiros entre as pessoas.
+serem trocados inteiros entre as pessoas. Para as perguntas técnicas, estudem o
+[ARQUITETURA.md](ARQUITETURA.md), que explica o código, a regra e a avaliação em detalhe.
 
 | # | Slide | Quem | Tempo | Acumulado |
 |---|---|---|---|---|
@@ -50,6 +51,7 @@ do canteiro.
 
 **5. Método e detector (Nicolas).** *Ideia central: são dois passos, e o primeiro é um detector pequeno e rápido.*
 - O fluxo: foto → YOLOv8n acha as caixas → regra liga EPI à pessoa → veredito.
+- O detector só devolve caixas soltas, com uma confiança; ele não sabe de quem é cada capacete.
 - YOLOv8n partindo dos pesos do COCO (transfer learning): 3,1 milhões de parâmetros, 60 épocas, 640 px, cerca de
   6 min numa RTX 3060.
 - No gráfico, a validação sobe rápido e estabiliza antes da época 60.
@@ -58,7 +60,9 @@ do canteiro.
 **6. A regra EPI–pessoa (Victor).** *Ideia central: o detector dá caixas soltas; a regra decide de quem é cada EPI.*
 - O capacete precisa ter pelo menos 60% da caixa dentro da pessoa e o centro na faixa da cabeça (até 35% da
   altura). O colete, na faixa do tronco (15% a 75%).
-- Cada EPI vai para uma pessoa só. Capacete na mão ou no chão não deixa ninguém CONFORME.
+- Cada EPI vai para uma pessoa só: a que deixa o EPI mais perto da posição esperada. Capacete na mão ou no chão
+  não deixa ninguém CONFORME.
+- Pessoa com menos de 40 px de altura fica INDETERMINADO: não dá para ver nada.
 - Caixa `no_*` → AUSENTE; nenhuma caixa → INDETERMINADO.
 - O limiar de confiança (0,15) foi escolhido na validação, nunca no teste.
 
@@ -69,6 +73,8 @@ do canteiro.
 - *Transição:* "Mas o que interessa ao fiscal é o veredito, não a caixa."
 
 **8. Conformidade (Julio).** *Ideia central: 77% das pessoas recebem o veredito certo, e o tamanho decide.*
+- O veredito certo vem da mesma regra aplicada às caixas do gabarito; comparamos com a regra aplicada às caixas
+  do modelo.
 - "De ponta a ponta" quer dizer que a pessoa que o detector perdeu conta como erro.
 - Quando acusa NÃO CONFORME, o sistema acerta 92% das vezes, mas deixa passar cerca de 28% dos casos.
 - Pessoa grande: 90% de acerto. Pessoa pequena, ao fundo: 32%.
@@ -100,6 +106,9 @@ perguntas. Todos ajudam a responder.
 
 ## Perguntas prováveis
 
+As perguntas mais técnicas (parâmetros da regra, métricas, treino) estão respondidas no
+[ARQUITETURA.md](ARQUITETURA.md), seção 8.
+
 - **Por que esse dataset, e não o SHWD ou o Hard Hat?** Porque ele anota a *ausência* (`no_helmet`,
   `no_vest`). Sem isso, não há gabarito de NÃO CONFORME por pessoa.
 - **Por que as imagens não são da equipe?** Escolhemos imagens externas de licença aberta para testar a
@@ -110,6 +119,8 @@ perguntas. Todos ajudam a responder.
   e isso pesa mais no mAP do que no veredito por pessoa.
 - **Por que o limiar é 0,15, tão baixo?** Ele foi escolhido na validação, pelo maior macro-F1 do veredito.
   Limiar baixo aumenta a revocação de NÃO CONFORME, e a precisão ficou acima de 94% em toda a faixa testada.
+- **De onde vem o veredito verdadeiro?** Da mesma regra aplicada às caixas anotadas do gabarito. Assim medimos o
+  sistema inteiro (detector + regra), e não só as caixas.
 - **O que é "de ponta a ponta"?** A pessoa que o detector não encontra conta como erro. Por isso, 77% (ponta a
   ponta) é menor que 84% (só pessoas detectadas).
 - **Por que as pessoas pequenas vão tão mal?** A imagem é reduzida para 640 px e a cabeça fica com poucos pixels.
