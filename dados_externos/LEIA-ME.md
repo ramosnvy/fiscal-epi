@@ -10,13 +10,11 @@ com créditos. Para usar fotos da equipe, siga `dados_proprios/PROTOCOLO_COLETA.
   1. o YOLO11x-pose (COCO) acha as pessoas e os pontos do corpo; deles saem as caixas de cabeça e tronco;
   2. o Claude classificou visualmente capacete e colete de cada pessoa (`anotacao/classificacao.json`:
      `s` = presente, `n` = ausente, `?` = não visível, `x` = não é pessoa).
-- `anotacao/conferencia/`: as 39 imagens com as anotações desenhadas.
 - `creditos.csv`: autor, licença, link e atribuição de cada imagem.
 
 ## Revisão
 Uma segunda passagem do Claude revisou as 153 propostas e corrigiu 7: duas não eram pessoas (18 e 57), e
-cinco tiveram o status do capacete ajustado (36, 48, 71, 75 e 82). O número de cada pessoa aparece em
-`anotacao/recortes/`.
+cinco tiveram o status do capacete ajustado (36, 48, 71, 75 e 82).
 
 ## Limitações conhecidas da anotação
 - Caixas de cabeça e tronco derivadas de pontos do corpo são aproximadas, piores em pessoas curvadas ou de

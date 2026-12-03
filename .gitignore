@@ -10,3 +10,5 @@ yolo11x-pose.pt
 yolo11n.pt
 **/creditos_candidatas.csv
 *.cache
+resultados/*/data_eval.yaml
+resultados/*/tabela_deteccao.tex
