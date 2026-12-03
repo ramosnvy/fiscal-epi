@@ -212,7 +212,7 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--split-dir", required=True)
     ap.add_argument("--split", default="test")
-    ap.add_argument("--pesos", default=str(ROOT / "runs/yolov8n_epi5/weights/best.pt"))
+    ap.add_argument("--pesos", default=str(ROOT / "modelo/best.pt"))
     ap.add_argument("--conf", type=float, default=None, help="limiar; se omitido, lê resultados/limiar.json")
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--n-exemplos", type=int, default=3)

@@ -37,7 +37,7 @@ def auditar_regra(split):
 
 
 def main():
-    model = YOLO(str(ROOT / "runs/yolov8n_epi5/weights/best.pt"))
+    model = YOLO(str(ROOT / "modelo/best.pt"))
     varredura = []
     for conf in [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60]:
         r, _ = avaliar_conformidade(model, D / "images/val", D / "labels/val", conf)
