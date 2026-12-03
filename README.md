@@ -16,7 +16,7 @@ Detecção de pessoas, capacete e colete com **YOLOv8n** (transfer learning a pa
 ```
 artigo/            artigo.pdf (formato SBC), artigo.tex (Overleaf), figuras/, tabelas
 apresentacao/      apresentacao.pptx (8 min) + roteiro de fala
-src/               código (preparar, treinar, limiar, avaliar, inferir, anonimizar)
+src/               código (preparar, treinar, limiar, avaliar, inferir)
 modelo/best.pt     pesos treinados (YOLOv8n, 5 classes)
 resultados/        métricas JSON reais, exemplos de acerto/erro
 runs/              curvas e matrizes de confusão do treino

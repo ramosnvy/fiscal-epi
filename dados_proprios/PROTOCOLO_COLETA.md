@@ -24,9 +24,7 @@ Variar de propósito — poucas imagens variadas valem mais que muitas iguais:
 Registrar em `metadados.csv` (nome do arquivo, cenário, n.º de pessoas, condição de luz, observações).
 
 ## 3. Anonimização (obrigatória, antes de guardar ou publicar)
-```
-python src/anonimizar.py fotos_originais/ dados_proprios/images/test/ --manual
-```
+Borrar os rostos de todas as pessoas antes de salvar as imagens em `dados_proprios/images/test/`.
 Conferir **todas** as imagens. Apagar as originais não borradas depois da anotação.
 
 ## 4. Anotação (makesense.ai ou Roboflow, exportar em YOLO)
