@@ -16,7 +16,7 @@ Detecção de pessoas, capacete e colete com **YOLOv8n** (transfer learning a pa
 ```
 artigo/            artigo.pdf (formato SBC), artigo.tex (Overleaf), figuras/, tabelas
 apresentacao/      apresentacao.pptx (8 min) + roteiro de fala
-src/               código (preparar, treinar, limiar, avaliar, inferir, anonimizar, figuras, artigo, slides)
+src/               código (preparar, treinar, limiar, avaliar, inferir, anonimizar, coleta e anotação)
 modelo/best.pt     pesos treinados (YOLOv8n, 5 classes)
 resultados/        métricas JSON reais, exemplos de acerto/erro
 runs/              curvas e matrizes de confusão do treino
@@ -35,9 +35,6 @@ python src/preparar_dataset.py        # recorte 5 classes; treino 680 / validaç
 python src/treinar.py                 # YOLOv8n, 60 épocas, 640 px
 python src/escolher_limiar.py         # limiar escolhido NA VALIDAÇÃO + auditoria da regra
 python src/avaliar.py --tag publico --split-dir datasets/epi5 --split test
-python src/gerar_figuras.py
-python src/gerar_artigo.py            # gera artigo/artigo.pdf e artigo/artigo.tex
-python src/gerar_slides.py            # gera apresentacao/apresentacao.pptx
 ```
 
 Demonstração em qualquer foto:
@@ -57,7 +54,7 @@ python src/inferir.py minha_foto.jpg --saida saidas/
 Os detalhes estão em `resultados/publico/metricas.json`.
 
 ## Sobre o artigo
-- `artigo/artigo.pdf` foi gerado por `src/gerar_artigo.py`, com as medidas do modelo SBC (A4, Times 12,
+- `artigo/artigo.pdf` segue as medidas do modelo SBC (A4, Times 12,
   margens 3,5/2,5/3/3 cm).
 - `artigo/artigo.tex` traz o mesmo conteúdo para compilar no Overleaf com o **template oficial da SBC**:
   crie o projeto a partir do template "SBC Conferences", que já traz o `sbc-template.sty`, e envie o `.tex`

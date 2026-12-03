@@ -9,3 +9,4 @@ yolov8n.pt
 yolo11x-pose.pt
 yolo11n.pt
 **/creditos_candidatas.csv
+*.cache

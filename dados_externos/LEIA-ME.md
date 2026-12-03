@@ -2,8 +2,7 @@
 
 Estas imagens **não são próprias**: são fotos de terceiros, de licença aberta (CC0, domínio público, CC BY e
 CC BY-SA), obtidas pelo buscador Openverse. O artigo e os slides as descrevem como "imagens externas", sempre
-com créditos. Para voltar às fotos da equipe, troque `CONJUNTO_B = "proprias"` em `src/conjunto_b.py` e siga
-`dados_proprios/PROTOCOLO_COLETA.md`.
+com créditos. Para usar fotos da equipe, siga `dados_proprios/PROTOCOLO_COLETA.md`.
 
 ## Conteúdo
 - `images/test/`: 39 imagens (pessoas em obra, com e sem capacete/colete), com rostos borrados.
@@ -19,7 +18,7 @@ com créditos. Para voltar às fotos da equipe, troque `CONJUNTO_B = "proprias"`
 Uma segunda passagem do Claude revisou as 153 propostas e corrigiu 7: duas não eram pessoas (18 e 57), e
 cinco tiveram o status do capacete ajustado (36, 48, 71, 75 e 82). Para corrigir mais algum rótulo, editem
 `anotacao/classificacao.json` (o número de cada pessoa aparece em `anotacao/recortes/`) e rodem
-`python src/anotacao_assistida.py --gravar`; depois, rodem a avaliação e os geradores de novo.
+`python src/anotacao_assistida.py --gravar`; depois, rodem a avaliação de novo.
 
 ## Limitações conhecidas da anotação
 - Caixas de cabeça e tronco derivadas de pontos do corpo são aproximadas, piores em pessoas curvadas ou de
