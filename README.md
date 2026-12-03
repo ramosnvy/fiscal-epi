@@ -63,26 +63,6 @@ Os detalhes estão em `resultados/publico/metricas.json`.
   crie o projeto a partir do template "SBC Conferences", que já traz o `sbc-template.sty`, e envie o `.tex`
   e a pasta `figuras/`.
 
-## O que falta a equipe fazer (Opção B)
-
-O conjunto escolhido (`src/conjunto_b.py`) é o **externo**: 39 imagens de licença aberta (CC0, PDM,
-CC BY e CC BY-SA), obtidas pelo Openverse, a maioria do Flickr. Elas estão em
-`dados_externos/images/test/`, já com os rostos borrados, e os créditos de cada uma estão em
-`dados_externos/creditos.csv`. O artigo as descreve como imagens externas, **não** como imagens próprias.
-Atenção: a especificação pede fotos dos integrantes, então esse conjunto pode não ser aceito nesse critério.
-
-As imagens foram anotadas com **anotação assistida por IA**, independente do modelo avaliado (pose
-YOLO11x + classificação visual pelo Claude, em duas passagens: classificação e revisão), conforme declarado no
-artigo. Resultado real: mAP50 de 0,29 nas imagens externas (0,83 no público) e veredito por pessoa correto em
-41% dos casos (77% no público).
-
-O que ainda cabe à equipe:
-1. Ler o artigo inteiro e saber explicar cada frase (a discussão foi redigida com auxílio de IA).
-2. Se quiserem, conferir as anotações em `dados_externos/anotacao/conferencia/`; se mudar algo, rodar de
-   novo `anotacao_assistida.py --gravar`, `avaliar.py` e os geradores.
-3. Enviar `artigo/artigo.pdf` até 26/11, 19h, e ensaiar a apresentação (`apresentacao/ROTEIRO.md`).
-
-Para coletar outras imagens: `python src/coletar_openverse.py --max 200` (a coleta é retomável).
 
 ## Uso de IA generativa
 O código, o texto-base do artigo e os slides foram produzidos com auxílio do Claude (Anthropic),
