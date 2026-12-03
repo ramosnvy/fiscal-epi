@@ -1,0 +1,80 @@
+FISCAL DE EPI - COMO RODAR A DEMONSTRACAO NA HORA
+==================================================
+
+Cada execucao leva uns 10 segundos (quase tudo e carregar o modelo).
+O programa mostra o veredito no terminal e grava uma imagem com as caixas:
+  verde = CONFORME, vermelho = NAO CONFORME, amarelo = INDETERMINADO.
+
+
+A) NO PC DO PEDRO (ja esta tudo instalado)
+------------------------------------------
+
+1. Abrir o PowerShell e entrar na pasta do projeto:
+
+   cd C:\DEV\fiscal-epi
+
+2. Rodar o fiscal numa imagem:
+
+   .venv\Scripts\python.exe src\inferir.py datasets\epi5\images\test\ultralytics-ppe-nov2026-097.jpg --saida saidas
+
+3. Abrir a imagem gerada para mostrar a turma:
+
+   start saidas\ultralytics-ppe-nov2026-097_fiscal.jpg
+
+Da para passar varias imagens de uma vez, e qualquer .jpg serve (inclusive uma foto tirada na hora):
+
+   .venv\Scripts\python.exe src\inferir.py foto1.jpg foto2.jpg --saida saidas
+
+
+B) EM OUTRO COMPUTADOR (clone novo)
+-----------------------------------
+
+Fazer ANTES da apresentacao: a instalacao baixa uns 2 GB (PyTorch).
+Precisa de Python 3.12 e Git. Funciona sem placa de video (so fica mais lento).
+
+1. Baixar o projeto:
+
+   git clone https://github.com/ramosnvy/fiscal-epi
+   cd fiscal-epi
+
+2. Criar o ambiente e instalar as dependencias:
+
+   python -m venv .venv
+   .venv\Scripts\pip install -r requirements.txt
+
+3. Rodar (a pasta datasets nao vem no clone; use as imagens externas ou uma foto qualquer):
+
+   .venv\Scripts\python.exe src\inferir.py dados_externos\images\test\ext_145.jpg --saida saidas
+   start saidas\ext_145_fiscal.jpg
+
+
+C) IMAGENS BOAS PARA MOSTRAR (testadas)
+---------------------------------------
+
+  datasets\epi5\images\test\ultralytics-ppe-nov2026-097.jpg
+      3 pessoas: 1 conforme, 2 nao conformes  (so no PC do Pedro)
+
+  datasets\epi5\images\test\ultralytics-ppe-nov2026-299.jpg
+      2 pessoas: 1 conforme, 1 nao conforme   (so no PC do Pedro)
+
+  dados_externos\images\test\ext_145.jpg
+      imagem externa, 2 pessoas conformes, o modelo acerta
+
+EVITAR (a nao ser que a ideia seja mostrar um erro, como no slide 11):
+
+  dados_externos\images\test\ext_191.jpg
+      telhadistas sem colete que o sistema declara CONFORMES
+
+
+D) SE ALGO DER ERRADO NA HORA
+-----------------------------
+
+- Rodar uma vez antes de apresentar, para a primeira execucao nao demorar.
+- Plano B: as imagens prontas de acertos e erros estao em
+      resultados\publico\exemplos\
+      resultados\externas\exemplos\
+- "python nao e reconhecido": instalar o Python 3.12 e marcar "Add to PATH".
+- "No module named ultralytics": faltou o passo B.2 (instalar as dependencias).
+- Para trocar o limiar de confianca (padrao 0,15, lido de resultados\limiar.json):
+
+   .venv\Scripts\python.exe src\inferir.py foto.jpg --saida saidas --conf 0.25
