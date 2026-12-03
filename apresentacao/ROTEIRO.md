@@ -1,7 +1,8 @@
 # Roteiro da apresentação (8 min + 2 min de perguntas)
 
 O tempo total previsto é de 7 min 35 s, o que deixa uma folga de cerca de 25 s. As mesmas falas estão nas
-anotações de cada slide do `apresentacao.pptx`. Todos os integrantes falam.
+anotações de cada slide do `apresentacao.pptx`. Todos os integrantes falam. A coluna "Quem" é
+provisória: a equipe ainda vai dividir as partes (incluindo o Luiz Eduardo).
 
 | # | Slide | Quem | Tempo | Acumulado |
 |---|---|---|---|---|
