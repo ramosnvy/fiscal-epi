@@ -1,22 +1,25 @@
 # Roteiro da apresentação (8 min + 2 min de perguntas)
 
-O tempo total previsto é de 7 min 35 s, o que deixa uma folga de cerca de 25 s. As mesmas falas estão nas
-anotações de cada slide do `apresentacao.pptx`. Todos os integrantes falam. A coluna "Quem" é
-provisória: a equipe ainda vai dividir as partes (incluindo o Luiz Eduardo).
+São 13 slides: a capa e mais 2 slides para cada um dos 6 integrantes. O tempo previsto é de 7 min 40 s, o que
+deixa uma folga de cerca de 20 s. As mesmas falas estão nas anotações de cada slide do `apresentacao.pptx`.
+A coluna "Quem" é provisória: a equipe ainda vai dividir as partes. Os pares de slides foram pensados para
+serem trocados inteiros entre as pessoas.
 
 | # | Slide | Quem | Tempo | Acumulado |
 |---|---|---|---|---|
-| 1 | Fiscal de EPI no canteiro de obras | Pedro | 0:20 | 0:20 |
-| 2 | Uma foto entra, um veredito por pessoa sai | Pedro | 0:40 | 1:00 |
-| 3 | Dataset público: Construction-PPE | Nicolas | 0:45 | 1:45 |
-| 4 | Opção B: 39 imagens de outras obras | Nicolas | 0:45 | 2:30 |
-| 5 | Método: detectar, associar, decidir | Victor | 1:00 | 3:30 |
-| 6 | Detecção: a ausência é o ponto fraco | Victor | 0:45 | 4:15 |
-| 7 | Da caixa ao veredito: 77% das pessoas corretas | Julio | 0:50 | 5:05 |
-| 8 | Acertos e erros no teste público | Julio | 0:40 | 5:45 |
-| 9 | Transferência: o desempenho cai pela metade | Juan | 1:00 | 6:45 |
-| 10 | Ética e limitações | Juan | 0:30 | 7:15 |
-| 11 | O que aprendemos + perguntas | Todos | 0:20 | 7:35 |
+| 1 | Fiscal de EPI no canteiro de obras (capa) | Pedro | 0:15 | 0:15 |
+| 2 | Uma foto entra, um veredito por pessoa sai | Pedro | 0:35 | 0:50 |
+| 3 | Dataset público: Construction-PPE | Pedro | 0:35 | 1:25 |
+| 4 | Opção B: 39 imagens de outras obras | Nicolas | 0:40 | 2:05 |
+| 5 | Método: detectar, associar, decidir | Nicolas | 0:35 | 2:40 |
+| 6 | A regra que liga o EPI à pessoa | Victor | 0:45 | 3:25 |
+| 7 | Detecção: a ausência é o ponto fraco | Victor | 0:35 | 4:00 |
+| 8 | Da caixa ao veredito: 77% das pessoas corretas | Julio | 0:45 | 4:45 |
+| 9 | Acertos e erros no teste público | Julio | 0:35 | 5:20 |
+| 10 | Transferência: o desempenho cai pela metade | Juan | 0:45 | 6:05 |
+| 11 | Onde o modelo erra fora do dataset | Juan | 0:35 | 6:40 |
+| 12 | Ética e limitações | Luiz Eduardo | 0:35 | 7:15 |
+| 13 | O que aprendemos + perguntas | Luiz Eduardo | 0:25 | 7:40 |
 
 ## Falas por slide
 
@@ -32,7 +35,7 @@ do canteiro.
 - A pergunta da Opção B: o modelo treinado no dataset público funciona em fotos de outras obras?
 - *Transição:* "Para responder, primeiro os dados."
 
-**3. Dataset público (Nicolas).** *Ideia central: escolhemos um dataset que anota a ausência do EPI.*
+**3. Dataset público (Pedro).** *Ideia central: escolhemos um dataset que anota a ausência do EPI.*
 - Construction-PPE, da Ultralytics: 1.000 imagens com licença CC BY 4.0, recortadas para 5 classes.
 - `no_helmet` e `no_vest` são o gabarito de NÃO CONFORME. No gráfico, elas têm bem menos exemplos.
 - A divisão usou semente fixa, e o teste de 200 imagens não foi usado para ajustar nada.
@@ -45,42 +48,55 @@ do canteiro.
   revisada.
 - *Transição:* "Com os dados prontos, como o sistema decide?"
 
-**5. Método (Victor).** *Ideia central: o detector acha as caixas e a regra decide de quem é cada EPI.*
-- YOLOv8n partindo dos pesos do COCO: 60 épocas, 640 px, cerca de 6 min numa RTX 3060.
-- A regra é a parte nossa. O capacete só conta se estiver dentro da caixa da pessoa e na altura da cabeça; o
-  colete, na altura do tronco. Capacete na mão ou no chão não vira CONFORME.
-- O limiar de 0,15 foi escolhido na validação, nunca no teste.
+**5. Método e detector (Nicolas).** *Ideia central: são dois passos, e o primeiro é um detector pequeno e rápido.*
+- O fluxo: foto → YOLOv8n acha as caixas → regra liga EPI à pessoa → veredito.
+- YOLOv8n partindo dos pesos do COCO (transfer learning): 3,1 milhões de parâmetros, 60 épocas, 640 px, cerca de
+  6 min numa RTX 3060.
+- No gráfico, a validação sobe rápido e estabiliza antes da época 60.
+- *Transição:* "O segundo passo é a parte nossa: a regra."
 
-**6. Detecção (Victor).** *Ideia central: o detector vai bem, exceto onde mais importa.*
+**6. A regra EPI–pessoa (Victor).** *Ideia central: o detector dá caixas soltas; a regra decide de quem é cada EPI.*
+- O capacete precisa ter pelo menos 60% da caixa dentro da pessoa e o centro na faixa da cabeça (até 35% da
+  altura). O colete, na faixa do tronco (15% a 75%).
+- Cada EPI vai para uma pessoa só. Capacete na mão ou no chão não deixa ninguém CONFORME.
+- Caixa `no_*` → AUSENTE; nenhuma caixa → INDETERMINADO.
+- O limiar de confiança (0,15) foi escolhido na validação, nunca no teste.
+
+**7. Detecção (Victor).** *Ideia central: o detector vai bem, exceto onde mais importa.*
 - O mAP50 geral é 83,3%. Pessoa e colete passam de 94%.
 - `no_helmet` fica em 67%: poucos exemplos e aparência muito variada (cabeça descoberta, boné, capuz). E são
   justamente essas classes que geram o NÃO CONFORME.
 - *Transição:* "Mas o que interessa ao fiscal é o veredito, não a caixa."
 
-**7. Conformidade (Julio).** *Ideia central: 77% das pessoas recebem o veredito certo, e o tamanho decide.*
+**8. Conformidade (Julio).** *Ideia central: 77% das pessoas recebem o veredito certo, e o tamanho decide.*
 - "De ponta a ponta" quer dizer que a pessoa que o detector perdeu conta como erro.
 - Quando acusa NÃO CONFORME, o sistema acerta 92% das vezes, mas deixa passar cerca de 28% dos casos.
 - Pessoa grande: 90% de acerto. Pessoa pequena, ao fundo: 32%.
 
-**8. Acertos e erros (Julio).** *Ideia central: o erro grave é declarar CONFORME quem não está.*
+**9. Acertos e erros (Julio).** *Ideia central: o erro grave é declarar CONFORME quem não está.*
 - Legenda: verde é CONFORME, vermelho é NÃO CONFORME e amarelo é INDETERMINADO. Nos erros aparece
   "predição | gabarito".
 - Longe da câmera, boné vira capacete e camisa escura vira colete.
 - *Transição:* "E fora do dataset público?"
 
-**9. Transferência (Juan).** *Ideia central: este é o resultado principal da Opção B.*
+**10. Transferência (Juan).** *Ideia central: este é o resultado principal da Opção B.*
 - O mAP50 cai de 83% para 29%, e o veredito correto cai de 77% para 41%.
-- 30% das pessoas nem são detectadas (no público, 8%): são ângulos e poses raros no treino.
+- 30% das pessoas nem são detectadas (no público, 8%).
 - O colete transfere melhor que o capacete (84% contra 58%) porque é grande e de cor forte.
-- Na foto, telhadistas sem colete aparecem como CONFORMES: o mesmo erro grave do teste público, só que mais
+
+**11. Onde o modelo erra (Juan).** *Ideia central: o modelo aprendeu o dataset, não a obra em geral.*
+- Perto da câmera e de frente, ele acerta.
+- Gente de costas, curvada ou em grupo some; ângulos e câmeras que o treino não tinha.
+- No telhado, trabalhadores sem colete saem como CONFORMES: o mesmo erro grave do teste público, só que mais
   frequente.
 
-**10. Ética e limitações (Juan).** *Ideia central: isso é vigilância, e o desenho precisa assumir isso.*
+**12. Ética e limitações (Luiz Eduardo).** *Ideia central: isso é vigilância, e o desenho precisa assumir isso.*
 - O uso proposto é de apoio à segurança, com relatórios agregados por área e turno e sem punição individual.
 - Pela LGPD, imagem de trabalhador é dado pessoal: precisa de consentimento, rostos borrados e retenção mínima.
 - Limitações: só dois EPIs, regra simples, um dataset e uma semente.
 
-**11. O que aprendemos (todos).** Retomar as quatro lições do slide em uma frase cada e abrir para perguntas.
+**13. O que aprendemos (Luiz Eduardo).** Retomar as quatro lições do slide em uma frase cada e abrir para
+perguntas. Todos ajudam a responder.
 
 ## Perguntas prováveis
 
